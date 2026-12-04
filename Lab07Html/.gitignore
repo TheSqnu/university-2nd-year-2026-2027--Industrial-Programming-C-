@@ -1,0 +1,6 @@
+.vs/
+bin/
+obj/
+*.user
+*.db-shm
+*.db-wal
