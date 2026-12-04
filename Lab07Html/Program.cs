@@ -26,11 +26,30 @@ else
 }
 
 app.UseHttpsRedirection();
+if (app.Environment.IsDevelopment())
+{
+    app.UseStaticFiles();
+}
+
 app.UseRouting();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 
 app.MapStaticAssets();
+
+app.MapGet("/", () => Results.Redirect("/lab1.html"));
+app.MapPost("/lab1.html", async (HttpRequest request, IWebHostEnvironment environment) =>
+{
+    if (!request.HasFormContentType)
+    {
+        return Results.BadRequest();
+    }
+
+    await request.ReadFormAsync(request.HttpContext.RequestAborted);
+    return Results.File(Path.Combine(environment.WebRootPath, "lab1.html"), "text/html; charset=utf-8");
+});
 
 app.MapControllerRoute(
     name: "default",
