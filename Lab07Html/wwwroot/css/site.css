@@ -3,9 +3,39 @@ html {
 }
 
 body {
+    --lab-background: url("../Images/lab4-background.png");
+    background-color: #fff;
+    isolation: isolate;
     color: #212529;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     padding-bottom: 5rem;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--lab-background);
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+body::before {
+    inset: -24px;
+    background-size: cover;
+    filter: blur(24px);
+    opacity: .16;
+}
+
+body::after {
+    inset: 0;
+    margin: auto;
+    height: min(39.95vw, 100vh);
+    background-size: contain;
+    mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+    opacity: .29;
 }
 
 header,

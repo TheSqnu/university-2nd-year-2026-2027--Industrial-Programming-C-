@@ -35,7 +35,7 @@ public class LoginModel(SignInManager<ApplicationUser> signIn) : PageModel
             return LocalRedirect(Url.IsLocalUrl(returnUrl) ? returnUrl : Url.Content("~/"));
         }
 
-        ModelState.AddModelError(string.Empty, "Неверная почта или пароль.");
+        ModelState.AddModelError(string.Empty, "Неверный пароль? Введи ещё раз, но увереннее.");
         return Page();
     }
 
