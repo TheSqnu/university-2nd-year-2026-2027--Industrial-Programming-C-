@@ -1,0 +1,17 @@
+@page
+@model LogoutModel
+@{
+    ViewData["Title"] = "Log out";
+}
+
+<h1>@ViewData["Title"]</h1>
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <form method="post">
+        <button type="submit" class="btn btn-primary">Log off</button>
+    </form>
+}
+else
+{
+    <a asp-area="" asp-controller="Home" asp-action="Index">На главную</a>
+}

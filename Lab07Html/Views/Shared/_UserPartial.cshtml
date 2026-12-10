@@ -1,19 +1,36 @@
-<div class="d-flex align-items-center">
-    @await Component.InvokeAsync("Cart")
-    <div class="dropdown">
-        <button class="btn dropdown-toggle nav-color" id="userMenu" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false" aria-label="Меню пользователя">
-            <img src="~/Images/avatar.jpg" width="27" height="27" alt="" class="rounded">
-        </button>
-        <div class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
-            <div class="dropdown-item-text">
-                <img src="~/Images/avatar.jpg" width="50" height="50" alt="" class="rounded me-2">
-                <strong>Пёс-админ</strong>
-                <div class="small text-muted">В продакшен пускаю за батон</div>
+@using Lab07Html.DAL.Entities
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <div class="d-flex align-items-center">
+        @await Component.InvokeAsync("Cart")
+        <div class="dropdown">
+            <button class="btn dropdown-toggle nav-color" id="userMenu" type="button"
+                    data-bs-toggle="dropdown" aria-expanded="false" aria-label="Меню пользователя">
+                <img src="~/Images/avatar.jpg" width="27" height="27" alt="" class="rounded">
+            </button>
+            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+                <div class="dropdown-item-text">
+                    <img src="~/Images/avatar.jpg" width="50" height="50" alt="" class="rounded me-2">
+                    <strong>@User.Identity?.Name</strong>
+
+                </div>
+                <hr class="dropdown-divider">
+                <a class="dropdown-item" asp-area="" asp-controller="Product" asp-action="UserProducts">Мои товары</a>
+                <form asp-area="Identity" asp-page="/Account/Logout" method="post"
+                      asp-route-returnUrl="@ViewContext.HttpContext.Request.Path">
+                    <button class="dropdown-item" type="submit">Log off</button>
+                </form>
             </div>
-            <hr class="dropdown-divider">
-            <a class="dropdown-item" asp-area="" asp-controller="Product" asp-action="UserProducts">Мои товары</a>
-            <a class="dropdown-item" asp-area="Identity" asp-page="/Account/Logout">Log off</a>
         </div>
     </div>
-</div>
+}
+else
+{
+    <div class="navbar-nav">
+        <a class="nav-link" asp-area="Identity" asp-page="/Account/Login">Войти</a>
+        <a class="nav-link" asp-area="Identity" asp-page="/Account/Register">Зарегистрироваться</a>
+    </div>
+}
