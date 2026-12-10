@@ -26,10 +26,7 @@ else
 }
 
 app.UseHttpsRedirection();
-if (app.Environment.IsDevelopment())
-{
-    app.UseStaticFiles();
-}
+app.UseStaticFiles();
 
 app.UseRouting();
 
@@ -39,7 +36,6 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 
-app.MapGet("/", () => Results.Redirect("/lab1.html"));
 app.MapPost("/lab1.html", async (HttpRequest request, IWebHostEnvironment environment) =>
 {
     if (!request.HasFormContentType)
