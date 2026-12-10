@@ -1,51 +1,66 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ru">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Lab07Html</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Lab07Html.styles.css" asp-append-version="true" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] - WebLabsV06</title>
+    <link href="~/lib/bootstrap/dist/css/bootstrap.css" rel="stylesheet">
+    <link href="~/lib/font-awesome/css/all.css" rel="stylesheet">
+    <link href="~/css/site.css" rel="stylesheet">
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Lab07Html</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                    <partial name="_LoginPartial" />
+        <nav class="container navbar navbar-expand-md navbar-dark lab-nav" aria-label="Меню сайта">
+            <a class="navbar-brand badge me-3" asp-area="" asp-controller="Home" asp-action="Index">WebLabsV06</a>
+            <div class="navbar-nav me-auto">
+                <a class="nav-link active" asp-area="" asp-controller="Home" asp-action="Index" aria-current="page">Lab 2</a>
+                <a class="nav-link" asp-area="" asp-controller="Product" asp-action="Index">Каталог</a>
+                <a class="nav-link" asp-area="Admin" asp-page="/Index">Администрирование</a>
+            </div>
+            <div class="d-flex align-items-center">
+                <a class="navbar-text text-decoration-none" asp-area="" asp-controller="Cart" asp-action="Index" aria-label="Корзина: 0 товаров, 0 рублей">
+                    00,0 руб <i class="fas fa-shopping-cart nav-color" aria-hidden="true"></i> (0)
+                </a>
+                <div class="dropdown">
+                    <button class="btn dropdown-toggle nav-color" id="userMenu" type="button"
+                            data-bs-toggle="dropdown" aria-expanded="false" aria-label="Меню пользователя">
+                        <img src="~/Images/avatar.jpg" width="27" height="27" alt="" class="rounded">
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+                        <div class="dropdown-item-text">
+                            <img src="~/Images/avatar.jpg" width="50" height="50" alt="" class="rounded me-2">
+                            user@mail.ru
+                        </div>
+                        <hr class="dropdown-divider">
+                        <a class="dropdown-item" asp-area="" asp-controller="Product" asp-action="UserProducts">Мои товары</a>
+                        <a class="dropdown-item" asp-area="Identity" asp-page="/Account/Logout">Log off</a>
+                    </div>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - Lab07Html - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
+    <main class="container">
+        @RenderBody()
+    </main>
+
+    <footer class="fixed-bottom">
+        <nav class="container navbar navbar-dark justify-content-end" aria-label="Социальные сети">
+            <div class="navbar-nav flex-row">
+                <a class="nav-link" href="https://www.facebook.com/" aria-label="Facebook">
+                    <i class="fab fa-facebook-f fa-2x" aria-hidden="true"></i>
+                </a>
+                <a class="nav-link" href="https://vk.com/" aria-label="ВКонтакте">
+                    <i class="fab fa-vk fa-2x" aria-hidden="true"></i>
+                </a>
+                <a class="nav-link" href="https://twitter.com/" aria-label="Twitter">
+                    <i class="fab fa-twitter fa-2x" aria-hidden="true"></i>
+                </a>
+            </div>
+        </nav>
     </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
