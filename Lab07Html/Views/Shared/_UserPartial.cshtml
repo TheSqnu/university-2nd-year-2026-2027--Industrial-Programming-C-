@@ -1,7 +1,5 @@
 <div class="d-flex align-items-center">
-    <a class="navbar-text text-decoration-none" asp-area="" asp-controller="Cart" asp-action="Index" aria-label="Корзина: 0 товаров, 0 рублей">
-        00,0 руб <i class="fas fa-shopping-cart nav-color" aria-hidden="true"></i> (0)
-    </a>
+    @await Component.InvokeAsync("Cart")
     <div class="dropdown">
         <button class="btn dropdown-toggle nav-color" id="userMenu" type="button"
                 data-bs-toggle="dropdown" aria-expanded="false" aria-label="Меню пользователя">
