@@ -5,6 +5,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab07Html", "Lab07Html.csproj", "{FE6992F8-2B28-4C6D-B51F-C67B56F5E814}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab07Html.DAL", "..\Lab07Html.DAL\Lab07Html.DAL.csproj", "{BD2DDD2C-FB70-44AA-A398-07601BDD2175}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,18 @@ Global
 		{FE6992F8-2B28-4C6D-B51F-C67B56F5E814}.Release|x64.Build.0 = Release|Any CPU
 		{FE6992F8-2B28-4C6D-B51F-C67B56F5E814}.Release|x86.ActiveCfg = Release|Any CPU
 		{FE6992F8-2B28-4C6D-B51F-C67B56F5E814}.Release|x86.Build.0 = Release|Any CPU
+		{BD2DDD2C-FB70-44AA-A398-07601BDD2175}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BD2DDD2C-FB70-44AA-A398-07601BDD2175}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BD2DDD2C-FB70-44AA-A398-07601BDD2175}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{BD2DDD2C-FB70-44AA-A398-07601BDD2175}.Debug|x64.Build.0 = Debug|Any CPU
+		{BD2DDD2C-FB70-44AA-A398-07601BDD2175}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{BD2DDD2C-FB70-44AA-A398-07601BDD2175}.Debug|x86.Build.0 = Debug|Any CPU
+		{BD2DDD2C-FB70-44AA-A398-07601BDD2175}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BD2DDD2C-FB70-44AA-A398-07601BDD2175}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BD2DDD2C-FB70-44AA-A398-07601BDD2175}.Release|x64.ActiveCfg = Release|Any CPU
+		{BD2DDD2C-FB70-44AA-A398-07601BDD2175}.Release|x64.Build.0 = Release|Any CPU
+		{BD2DDD2C-FB70-44AA-A398-07601BDD2175}.Release|x86.ActiveCfg = Release|Any CPU
+		{BD2DDD2C-FB70-44AA-A398-07601BDD2175}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
