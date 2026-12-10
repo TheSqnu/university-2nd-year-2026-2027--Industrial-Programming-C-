@@ -16,7 +16,7 @@ public class HomeController : Controller
     [HttpGet]
     public IActionResult Index()
     {
-        ViewData["Title"] = "Лабораторная работа №2";
+        ViewData["Title"] = "Лабораторная работа №3";
         ViewData["Lst"] = new SelectList(_listDemo, nameof(ListDemo.ListItemValue), nameof(ListDemo.ListItemText));
         return View();
     }

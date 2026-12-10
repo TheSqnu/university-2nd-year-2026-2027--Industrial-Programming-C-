@@ -12,11 +12,7 @@
     <header>
         <nav class="container navbar navbar-expand-md navbar-dark lab-nav" aria-label="Меню сайта">
             <a class="navbar-brand badge me-3" asp-area="" asp-controller="Home" asp-action="Index">WebLabsV06</a>
-            <div class="navbar-nav me-auto">
-                <a class="nav-link active" asp-area="" asp-controller="Home" asp-action="Index" aria-current="page">Lab 2</a>
-                <a class="nav-link" asp-area="" asp-controller="Product" asp-action="Index">Каталог</a>
-                <a class="nav-link" asp-area="Admin" asp-page="/Index">Администрирование</a>
-            </div>
+            @await Component.InvokeAsync("Menu")
             <div class="d-flex align-items-center">
                 <a class="navbar-text text-decoration-none" asp-area="" asp-controller="Cart" asp-action="Index" aria-label="Корзина: 0 товаров, 0 рублей">
                     00,0 руб <i class="fas fa-shopping-cart nav-color" aria-hidden="true"></i> (0)
