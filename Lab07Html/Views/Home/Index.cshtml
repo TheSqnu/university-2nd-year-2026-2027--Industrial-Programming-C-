@@ -1,5 +1,6 @@
 @using Microsoft.AspNetCore.Mvc.Rendering
 @{
+    var offers = (SelectList)ViewData["Lst"]!;
     string[] rules =
     {
         "Если смаженка упала начинкой вниз, значит, она так решила.",
@@ -18,56 +19,74 @@
     }
 </ol>
 <hr>
-<h2>Форма</h2>
+<h2 id="order">Форма</h2>
 @if (ViewData["Submitted"] is true)
 {
-    <p class="alert alert-success" role="status">Заказ принят. Сервер ответил 200, потому что 201 был занят.</p>
+    <p class="alert alert-success" role="status">
+        Заказ принят. Сервер ответил 200, потому что 201 был занят.
+        <a class="alert-link" asp-controller="Cart" asp-action="Index">Открыть корзину</a>
+    </p>
 }
-<form asp-controller="Home" asp-action="Index" method="post" autocomplete="off">
-    <div class="mb-3">
-        <select name="item" aria-label="Акция столовки" asp-items='@(ViewData["Lst"] as SelectList)'></select>
-    </div>
-    <fieldset class="row">
-        <legend class="visually-hidden">Дополнения к заказу</legend>
-        <div class="col-sm-10 offset-sm-2">
-            <div class="form-check">
-                <input class="form-check-input" type="checkbox" name="chk1" id="chk1">
-                <label class="form-check-label" for="chk1">Положить в пакет, я опаздываю</label>
+@if (ViewData["SignInRequired"] is true)
+{
+    <p class="alert alert-info" role="status">
+        <a class="alert-link" asp-area="Identity" asp-page="/Account/Login">Войдите</a>,
+        чтобы добавить предложение в корзину.
+    </p>
+}
+<div asp-validation-summary="All" class="text-danger"></div>
+@if (!offers.Any())
+{
+    <p>На витрине пока ничего нет.</p>
+}
+else
+{
+    <form asp-controller="Home" asp-action="Index" method="post" autocomplete="off">
+        <div class="mb-3">
+            <select name="item" aria-label="Акция столовки" asp-items="@offers"></select>
+        </div>
+        <fieldset class="row">
+            <legend class="visually-hidden">Дополнения к заказу</legend>
+            <div class="col-sm-10 offset-sm-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="chk1" id="chk1">
+                    <label class="form-check-label" for="chk1">Положить в пакет, я опаздываю</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="chk2" id="chk2">
+                    <label class="form-check-label" for="chk2">Дать салфетку</label>
+                </div>
             </div>
-            <div class="form-check">
-                <input class="form-check-input" type="checkbox" name="chk2" id="chk2">
-                <label class="form-check-label" for="chk2">Дать салфетку</label>
+        </fieldset>
+        <fieldset class="row">
+            <legend class="visually-hidden">Когда забрать</legend>
+            <div class="col-sm-10 offset-sm-2">
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="radio" id="radio1" value="1" checked>
+                    <label class="form-check-label" for="radio1">До пары</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="radio" id="radio2" value="2">
+                    <label class="form-check-label" for="radio2">После пары</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="radio" id="radio3" value="3">
+                    <label class="form-check-label" for="radio3">Пара подождёт</label>
+                </div>
+            </div>
+        </fieldset>
+        <div class="row mb-3">
+            <label for="customerName" class="col-sm-2 col-form-label">Имя для заказа:</label>
+            <div class="col-sm-10">
+                <input class="form-control" type="text" name="customerName" id="customerName" placeholder="Например, Саша">
             </div>
         </div>
-    </fieldset>
-    <fieldset class="row">
-        <legend class="visually-hidden">Когда забрать</legend>
-        <div class="col-sm-10 offset-sm-2">
-            <div class="form-check form-check-inline">
-                <input class="form-check-input" type="radio" name="radio" id="radio1" value="1" checked>
-                <label class="form-check-label" for="radio1">До пары</label>
-            </div>
-            <div class="form-check form-check-inline">
-                <input class="form-check-input" type="radio" name="radio" id="radio2" value="2">
-                <label class="form-check-label" for="radio2">После пары</label>
-            </div>
-            <div class="form-check form-check-inline">
-                <input class="form-check-input" type="radio" name="radio" id="radio3" value="3">
-                <label class="form-check-label" for="radio3">Пара подождёт</label>
+        <div class="row mb-3">
+            <label for="orderNote" class="col-sm-2 col-form-label">Пожелания к заказу:</label>
+            <div class="col-sm-10">
+                <input class="form-control" type="text" name="orderNote" id="orderNote" placeholder="Например, соус отдельно">
             </div>
         </div>
-    </fieldset>
-    <div class="row mb-3">
-        <label for="customerName" class="col-sm-2 col-form-label">Имя для заказа:</label>
-        <div class="col-sm-10">
-            <input class="form-control" type="text" name="customerName" id="customerName" placeholder="Например, Саша">
-        </div>
-    </div>
-    <div class="row mb-3">
-        <label for="orderNote" class="col-sm-2 col-form-label">Пожелания к заказу:</label>
-        <div class="col-sm-10">
-            <input class="form-control" type="text" name="orderNote" id="orderNote" placeholder="Например, соус отдельно">
-        </div>
-    </div>
-    <button class="btn btn-info text-white" type="submit">Сделать заказ</button>
-</form>
+        <button class="btn btn-info text-white" type="submit">Сделать заказ</button>
+    </form>
+}

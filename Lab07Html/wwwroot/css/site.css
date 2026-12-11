@@ -174,3 +174,10 @@ form fieldset.row {
 footer .navbar-nav {
     margin-right: 1.45rem;
 }
+
+.catalog-image {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background-color: #f5e8d7;
+}

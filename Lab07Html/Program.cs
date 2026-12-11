@@ -29,6 +29,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/Identity/Account/Login";
     options.LogoutPath = "/Identity/Account/Logout";
 });
+builder.Services.AddSingleton<ShopStore>();
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 

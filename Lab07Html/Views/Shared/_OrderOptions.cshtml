@@ -1,0 +1,32 @@
+@model CartOptions
+
+@{
+    var pickupLabel = Model.Pickup switch
+    {
+        PickupTime.BeforeClass => "До пары",
+        PickupTime.AfterClass => "После пары",
+        PickupTime.ClassCanWait => "Пара подождёт",
+        _ => null
+    };
+}
+
+@if (Model.CustomerName is { Length: > 0 } customerName)
+{
+    <div>Имя для заказа: @customerName</div>
+}
+@if (Model.OrderNote is { Length: > 0 } orderNote)
+{
+    <div>Пожелания: @orderNote</div>
+}
+@if (Model.PackInBag)
+{
+    <div>Положить в пакет</div>
+}
+@if (Model.GiveNapkin)
+{
+    <div>Дать салфетку</div>
+}
+@if (pickupLabel is not null)
+{
+    <div>Когда забрать: @pickupLabel</div>
+}

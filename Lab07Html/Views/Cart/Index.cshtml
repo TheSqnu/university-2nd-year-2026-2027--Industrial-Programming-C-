@@ -1,0 +1,73 @@
+@model CartContents
+
+<h1>Корзина</h1>
+@if (TempData["OrderNumber"] is int orderNumber)
+{
+    <p class="alert alert-success" role="status">Заказ оплачен, вась</p>
+    <p>Заказ №@orderNumber ждёт получку.</p>
+}
+@if (TempData["CheckoutError"] is string checkoutError)
+{
+    <p class="alert alert-warning" role="status">@checkoutError</p>
+}
+
+@if (Model.Lines.Count == 0)
+{
+    <p>Корзина пока пустая.</p>
+}
+else
+{
+    <ul class="list-group mb-3">
+        @foreach (var line in Model.Lines)
+        {
+            <li class="list-group-item d-flex flex-wrap gap-3 align-items-center">
+                <img class="rounded object-fit-cover" src="@Url.Content(line.Offer.ImagePath)"
+                     width="64" height="64" alt="" asp-append-version="true">
+                <div class="me-auto">
+                    <h2 class="h5 mb-1">@line.Offer.Name</h2>
+                    <div>Количество: @line.Quantity</div>
+                    <partial name="_OrderOptions" model="line.Options" />
+                </div>
+                <form asp-controller="Cart" asp-action="Remove" asp-route-id="@line.Offer.Id" method="post">
+                    <input type="hidden" name="packInBag" value="@(line.Options.PackInBag ? "true" : "false")">
+                    <input type="hidden" name="giveNapkin" value="@(line.Options.GiveNapkin ? "true" : "false")">
+                    <input type="hidden" name="pickup" value="@((int?)line.Options.Pickup)">
+                    <input type="hidden" name="customerName" value="@line.Options.CustomerName">
+                    <input type="hidden" name="orderNote" value="@line.Options.OrderNote">
+                    <button class="btn btn-outline-danger" type="submit"
+                            aria-label="Убрать: @line.Offer.Name">Убрать</button>
+                </form>
+            </li>
+        }
+    </ul>
+}
+
+<div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-outline-secondary" asp-controller="Product" asp-action="Index">Перейти в каталог</a>
+    @if (Model.Lines.Count > 0)
+    {
+        <button class="btn btn-info text-white" type="button" data-bs-toggle="modal" data-bs-target="#paymentModal">
+            Оплатить корзину
+        </button>
+    }
+</div>
+
+@if (Model.Lines.Count > 0)
+{
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="paymentTitle">Недостаточно средств</h2>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Отмена</button>
+                    <form asp-controller="Cart" asp-action="Checkout" method="post">
+                        <input type="hidden" name="cartVersion" value="@Model.Version">
+                        <button class="btn btn-info text-white" type="submit">После получки занесу</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+}
