@@ -7,7 +7,7 @@ public class MenuViewComponent : ViewComponent
 {
     private readonly List<MenuItem> _menuItems = new()
     {
-        new() { Controller = "Home", Action = "Index", Text = "Lab 4" },
+        new() { Controller = "Home", Action = "Index", Text = "Lab 7.4" },
         new() { Controller = "Product", Action = "Index", Text = "Каталог" },
         new() { IsPage = true, Area = "Admin", Page = "/Index", Text = "Администрирование" }
     };

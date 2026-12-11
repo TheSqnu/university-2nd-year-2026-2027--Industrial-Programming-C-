@@ -3,15 +3,18 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@ViewData["Title"] - WebLabsV06</title>
+    <title>@ViewData["Title"] - Святой Локалхост</title>
     <link href="~/lib/bootstrap/dist/css/bootstrap.css" rel="stylesheet">
     <link href="~/lib/font-awesome/css/all.css" rel="stylesheet">
     <link href="~/css/site.css" rel="stylesheet" asp-append-version="true">
 </head>
 <body>
+    <video class="lab-background" autoplay muted loop playsinline aria-hidden="true">
+        <source src="@Url.Content("~/Videos/lab4-background.mp4")" type="video/mp4">
+    </video>
     <header>
         <nav class="container navbar navbar-expand-md navbar-dark lab-nav" aria-label="Меню сайта">
-            <a class="navbar-brand badge me-3" asp-area="" asp-controller="Home" asp-action="Index">WebLabsV06</a>
+            <a class="navbar-brand badge me-3" asp-area="" asp-controller="Home" asp-action="Index">Святой Локалхост</a>
             @await Component.InvokeAsync("Menu")
             <partial name="_UserPartial" />
         </nav>

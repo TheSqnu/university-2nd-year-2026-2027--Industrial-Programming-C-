@@ -11,7 +11,7 @@ public class HomeController(ShopStore shop) : Controller
     [HttpGet]
     public IActionResult Index(int? item = null)
     {
-        ViewData["Title"] = "Лабораторная работа №4";
+        ViewData["Title"] = "Лабораторная работа №7.4";
         var options = shop.GetCatalog().Select(offer => new ListDemo
         {
             ListItemValue = offer.Id,
