@@ -7,8 +7,45 @@ public sealed class ShopStore
     private readonly object _gate = new();
     private readonly Dictionary<string, UserCart> _carts = new();
     private readonly Dictionary<int, ShopOrder> _orders = new();
+    private readonly HashSet<int> _hiddenOffers = new();
 
-    public IReadOnlyList<CatalogOffer> GetCatalog() => CatalogOffer.All;
+    public IReadOnlyList<CatalogOffer> GetCatalog()
+    {
+        lock (_gate)
+        {
+            return CatalogOffer.All.Where(offer => !_hiddenOffers.Contains(offer.Id)).ToArray();
+        }
+    }
+
+    public IReadOnlyList<CatalogEntry> GetInventory()
+    {
+        lock (_gate)
+        {
+            return CatalogOffer.All.Select(offer => new CatalogEntry(offer, !_hiddenOffers.Contains(offer.Id))).ToArray();
+        }
+    }
+
+    public bool SetOfferVisibility(int offerId, bool visible)
+    {
+        lock (_gate)
+        {
+            if (!CatalogOffer.All.Any(offer => offer.Id == offerId))
+            {
+                return false;
+            }
+
+            if (visible)
+            {
+                _hiddenOffers.Remove(offerId);
+            }
+            else
+            {
+                _hiddenOffers.Add(offerId);
+            }
+
+            return true;
+        }
+    }
 
     public CartContents GetCart(string userId)
     {
@@ -24,7 +61,7 @@ public sealed class ShopStore
     {
         lock (_gate)
         {
-            if (!CatalogOffer.All.Any(offer => offer.Id == offerId))
+            if (_hiddenOffers.Contains(offerId) || !CatalogOffer.All.Any(offer => offer.Id == offerId))
             {
                 return false;
             }
@@ -75,6 +112,30 @@ public sealed class ShopStore
             _orders.Add(order.Id, order);
             _carts.Remove(userId);
             return order;
+        }
+    }
+
+    public IReadOnlyList<ShopOrder> GetOrders()
+    {
+        lock (_gate)
+        {
+            return _orders.Values.OrderByDescending(order => order.Id).ToArray();
+        }
+    }
+
+    public void AdvanceOrder(int orderId, OrderStatus expectedStatus)
+    {
+        lock (_gate)
+        {
+            if (!_orders.TryGetValue(orderId, out var order) || order.Status != expectedStatus)
+            {
+                return;
+            }
+
+            var nextStatus = order.Status == OrderStatus.WaitingForPayday
+                ? OrderStatus.Preparing
+                : OrderStatus.Issued;
+            _orders[orderId] = order with { Status = nextStatus };
         }
     }
 

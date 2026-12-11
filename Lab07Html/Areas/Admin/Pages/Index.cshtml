@@ -7,3 +7,81 @@
 <h1>Администрирование</h1>
 <p>Вы вошли как @User.Identity?.Name.</p>
 <p>В админке три состояния: работает, сломалось и “я просто посмотрел”.</p>
+
+<section class="mb-4" aria-labelledby="ordersHeading">
+    <h2 id="ordersHeading">Заказы</h2>
+    @if (Model.Orders.Count == 0)
+    {
+        <p>Заказов пока нет.</p>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var order in Model.Orders)
+            {
+                var status = order.Status switch
+                {
+                    OrderStatus.WaitingForPayday => "Ждёт получку",
+                    OrderStatus.Preparing => "Готовится",
+                    OrderStatus.Issued => "Выдан",
+                    _ => ""
+                };
+                <div class="col-12 col-md-6">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                <h3 class="h5 mb-0">Заказ №@order.Id</h3>
+                                <span class="badge text-bg-secondary">@status</span>
+                            </div>
+                            <p class="text-body-secondary mt-2">@order.Customer</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                @foreach (var line in order.Lines)
+                                {
+                                    <li class="list-group-item px-0">
+                                        <strong>@line.Offer.Name × @line.Quantity</strong>
+                                        <partial name="_OrderOptions" model="line.Options" />
+                                    </li>
+                                }
+                            </ul>
+                            @if (order.Status != OrderStatus.Issued)
+                            {
+                                <form asp-page-handler="AdvanceOrder" method="post">
+                                    <input type="hidden" name="id" value="@order.Id">
+                                    <input type="hidden" name="status" value="@order.Status">
+                                    <button class="btn btn-info text-white" type="submit">
+                                        @(order.Status == OrderStatus.WaitingForPayday ? "Начать готовить" : "Отметить выданным")
+                                    </button>
+                                </form>
+                            }
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    }
+</section>
+
+<section aria-labelledby="inventoryHeading">
+    <h2 id="inventoryHeading">Каталог</h2>
+    <ul class="list-group">
+        @foreach (var entry in Model.Inventory)
+        {
+            <li class="list-group-item d-flex flex-wrap align-items-center gap-3">
+                <img class="rounded object-fit-cover" src="@Url.Content(entry.Offer.ImagePath)"
+                     width="56" height="56" alt="" asp-append-version="true">
+                <div class="me-auto">
+                    <strong>@entry.Offer.Name</strong>
+                    <div class="text-body-secondary">@(entry.IsVisible ? "На витрине" : "Скрыто")</div>
+                </div>
+                <form asp-page-handler="Visibility" method="post">
+                    <input type="hidden" name="id" value="@entry.Offer.Id">
+                    <input type="hidden" name="visible" value="@(entry.IsVisible ? "false" : "true")">
+                    <button class="btn btn-outline-secondary" type="submit"
+                            aria-label="@(entry.IsVisible ? "Скрыть с витрины" : "Вернуть на витрину"): @entry.Offer.Name">
+                        @(entry.IsVisible ? "Скрыть с витрины" : "Вернуть на витрину")
+                    </button>
+                </form>
+            </li>
+        }
+    </ul>
+</section>

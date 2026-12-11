@@ -8,3 +8,5 @@ public enum OrderStatus
 }
 
 public sealed record ShopOrder(int Id, string Customer, IReadOnlyList<CartLine> Lines, OrderStatus Status);
+
+public sealed record CatalogEntry(CatalogOffer Offer, bool IsVisible);
